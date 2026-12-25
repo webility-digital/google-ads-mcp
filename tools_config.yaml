@@ -1,0 +1,9 @@
+# Webility: read-only deployment. Only reading tools are enabled;
+# tools that change Google Ads accounts are turned off.
+namespaces:
+  customers: true
+  search: true
+  metadata: true
+  labels: false
+  assets: false
+  criteria: false
