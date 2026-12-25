@@ -29,6 +29,14 @@ from ads_mcp.resources import (
     release_notes,
     segments,
 )  # noqa: F401
+from ads_mcp.access_control import AllowedUsersMiddleware
+
+# Webility: only accounts listed in GOOGLE_ADS_MCP_ALLOWED_USERS may use the
+# server when it runs with Google OAuth (remote deployment).
+if os.environ.get("GOOGLE_ADS_MCP_OAUTH_CLIENT_ID") and os.environ.get(
+    "GOOGLE_ADS_MCP_OAUTH_CLIENT_SECRET"
+):
+    mcp.add_middleware(AllowedUsersMiddleware())
 
 
 def run_server() -> None:
